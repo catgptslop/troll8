@@ -4,6 +4,37 @@ version = "0.1.0"
 edition = "2024"
 
 [lib]
-crate-type = ["dylib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+troll8-core = { path = "crates/troll8-core" }
+troll8-resolve = { path = "crates/troll8-resolve" }
+troll8-v8 = { path = "crates/troll8-v8" }
+
+[workspace]
+members = [
+    ".",
+    "crates/troll8-core",
+    "crates/troll8-resolve",
+    "crates/troll8-v8",
+    "crates/troll8-gui",
+    "crates/troll8-script",
+    "crates/xtask-pdb",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.dependencies]
+troll8-core = { path = "crates/troll8-core" }
+troll8-resolve = { path = "crates/troll8-resolve" }
+troll8-v8 = { path = "crates/troll8-v8" }
+troll8-script = { path = "crates/troll8-script" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+# Same reason as rusty_v8: the resolver crate does a lot of byte scanning and
+# unoptimised builds turn a full .text sweep into minutes.
+opt-level = 1

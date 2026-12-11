@@ -1,0 +1,7 @@
+[package]
+name = "troll8-core"
+version.workspace = true
+edition.workspace = true
+description = "Engine-agnostic vocabulary (Engine trait, Handle/Scope, Capabilities)"
+
+[dependencies]

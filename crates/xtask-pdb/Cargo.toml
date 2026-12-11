@@ -1,0 +1,13 @@
+[package]
+name = "xtask-pdb"
+version.workspace = true
+edition.workspace = true
+description = "Offline helper: fetch PDBs and generate troll8-resolve symbol tables"
+
+[[bin]]
+name = "xtask-pdb"
+path = "src/main.rs"
+
+[dependencies]
+troll8-resolve = { workspace = true }
+serde_json = { workspace = true }

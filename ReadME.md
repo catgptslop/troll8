@@ -6,9 +6,16 @@ Main focus is on making cheats for some web games easier than before.
 Not sure if I'll ever be able to bother to support SpiderMonkey or JavaScriptCore,
 since its annoying to mod native apps in general without patching the actual source code and re-building the entire thing.
 
+## Injector GUI
+
+`cargo run -p troll8-gui`: pick the browser process (or type a PID), point at
+the built `troll8.dll`/`.so` (it defaults to the one next to the GUI binary,
+or drop a library onto the window), and hit Inject. Uses the cross-platform
+[Injeqt](../Injeqt) crate, so the same UI drives Windows/macOS/Linux.
+
 ## Ideas and goals
 
 - [ ] Iterate over GC objects and stuff to find certain ones you want to find (i.e. finding specific classes with certain fields)
 - [ ] Support for SpiderMonkey/JSC
 - [ ] Access to hidden properties
-- [ ] No more PDBs, replace it with
+- [ ] No more PDBs, replace it with signatures.

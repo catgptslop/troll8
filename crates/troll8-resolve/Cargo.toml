@@ -1,0 +1,12 @@
+[package]
+name = "troll8-resolve"
+version.workspace = true
+edition.workspace = true
+description = "Turn a loaded PE module into a table of callable addresses (PDB RVAs, signatures, exports)"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

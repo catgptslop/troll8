@@ -1,0 +1,12 @@
+[package]
+name = "troll8-v8"
+version.workspace = true
+edition.workspace = true
+description = "V8 backend for troll8-core: calls resolved addresses in the host browser's V8"
+
+[dependencies]
+troll8-core = { workspace = true }
+troll8-resolve = { workspace = true }
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

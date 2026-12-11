@@ -1,0 +1,11 @@
+[package]
+name = "troll8-script"
+version.workspace = true
+edition.workspace = true
+description = "Userscript-style orchestration: metadata, @match gating, isolated-world install and runs"
+
+[dependencies]
+troll8-core = { workspace = true }
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

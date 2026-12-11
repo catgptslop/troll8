@@ -1,0 +1,23 @@
+[package]
+name = "troll8-gui"
+version.workspace = true
+edition.workspace = true
+description = "egui injector GUI for troll8: pick a process, pick the library, inject via Injeqt"
+
+[[bin]]
+name = "troll8-gui"
+path = "src/main.rs"
+
+[dependencies]
+troll8-core = { workspace = true }
+troll8-resolve = { workspace = true }
+troll8-script = { workspace = true }
+# Cross-platform injector (sibling project). Relative to this manifest:
+# crates/troll8-gui -> troll8 -> projects -> Injeqt/packages/injeqt.
+injeqt = { path = "../../../Injeqt/packages/injeqt" }
+eframe = "0.32"
+egui = "0.32"
+sysinfo = "0.33"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
